@@ -17,16 +17,26 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
 
         if valid_target_dir is False:
             invalid_target_result = list_file_results + (f'\n    Error: Cannot list "{directory}" as it is outside the permitted working directory')
-            print(invalid_target_result)
-        
+            return(invalid_target_result)
+        '''SOMETHING IS GOING WRONG THAT THE INPUT working_dir IS NOT USED AS THE abs_working_dir FOR THE REST OF THE SCRIPT.
+            REVIEW SUBMISSION ch2-l2    -> `test file` should ONLY SUBMIT the functions -- `get file` must do the printout!
+                                        -> get `solution files` and take notes on syntax and code layout/usage and logic approach.
+                                        
+            THEN RETURN TO ch2-l3   -> check variable names -- is each fnx using the right dir_variable?
+                                    -> check `if statements` -- are they assessing the correct thing?
+                                    -> confirm variable data-type (list/str/nested/etc...) '''
         if os.path.isdir(directory):           
             dir_content = os.listdir(target_dir)
+            print(dir_content)
+            thing_results: list[str] = []
             for thing in dir_content:
-                thing_results = list_file_results + (f'\n    - {thing}: file_size={os.path.getsize(thing)} bytes, is_dir={os.path.isdir(thing)}')
+                peach = [(f'{thing}: file_size={os.path.getsize(thing)} bytes, is_dir={os.path.isdir(thing)}')]
+                thing_results.append(peach)
                 print(thing_results)
+            #return(list_file_results + "\n    - " + ("\n    - ").join(thing_results))
         else:
             invalid_dir_result = list_file_results + (f'\n    Error: "{directory}" is not a directory')
-            print(invalid_dir_result)
+            return(invalid_dir_result)
     
     except:
         return Exception('Error: Unknown standard library error')

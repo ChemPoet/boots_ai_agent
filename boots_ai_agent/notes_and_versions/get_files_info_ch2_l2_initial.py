@@ -20,3 +20,8 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
     
     except:
         return Exception('Unknown standard library error')
+    
+''' NB!! NB!! NB!! 
+    This file is supposed to run the `get_files_info` consecutively, and give us the feedback.
+    The output / formatting for the testing SHOULDN'T be coming from get_files_info!!
+    Unless we are TESTING the output and formatting OF get_files_info!! '''

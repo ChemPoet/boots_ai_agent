@@ -23,7 +23,6 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
             process_result = subprocess.CompletedProcess
             subprocess.run(command,check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=30, env=abs_working_dir)
             
-            print(process_result)
             output_str = ""
             if process_result.returncode != 0:
                 output_str.add(f"Process exited with code {process_result.returncode}\n")

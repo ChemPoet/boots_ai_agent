@@ -18,16 +18,26 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
         # Subprocess
         try:
             command = ["python", abs_file_path]
-            if args != None:
+            if args:
                 command.extend(args)
-            process_result = subprocess.run(command, capture_output=True, text=True, timeout=30, cwd=abs_working_dir, check=False)
-            output_str = ""
+            process_result = subprocess.run(
+                command, 
+                capture_output=True, 
+                text=True, 
+                timeout=30, 
+                cwd=abs_working_dir, 
+                check=False
+                )
+            output: list[str] = []
             if process_result.returncode != 0:
-                output_str = output_str + (f"Process exited with code {process_result.returncode}\n")
+                output.append(f"Process exited with code {process_result.returncode}\n")
             if process_result.stdout and process_result.stderr == None:
-                output_str = output_str + (f"No output produced\n")
-            output_str = output_str + (f"STDOUT: {process_result.stdout}\nSTDERR: {process_result.stderr}\n")
-            return output_str
+                output.append(f"No output produced\n")
+            if process_result.stdout:
+                output.append(f"STDOUT:\n{process_result.stdout}")
+            if process_result.stderr:
+                output.append(f"STDERR:\n{process_result.stderr}")
+            return "\n".join(output)
                 
                 
         except Exception as e:

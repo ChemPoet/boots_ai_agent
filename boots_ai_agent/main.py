@@ -52,15 +52,16 @@ def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: 
         print(f"Response tokens: {response.usage.completion_tokens}")
         print(f"Response:\n{response.choices[0].message.content}")
         
-    else:
-        print(f"Response:\n{response.choices[0].message.content}")
-    
     # Request output on tools used
     message = response.choices[0].message
     if message.tool_calls:
         for tool_call in message.tool_calls:
             function_args = json.loads(tool_call.function.arguments or "{}")
             print(f"Calling function: {tool_call.function.name}({function_args})")
+    
+    else:
+        print(f"Response:\n{response.choices[0].message.content}")
+    
     
 if __name__ == "__main__":
     main()

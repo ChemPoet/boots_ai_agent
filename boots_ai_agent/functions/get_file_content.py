@@ -29,23 +29,18 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         return f"Error validating path {e}"
 
 
-schema_get_files_content = {
+schema_get_file_content = {
     "type": "function",
     "function": {
-        "name": "get_files_content",
-        "description": "Reads the file content if it is a valid file",
+        "name": "get_file_content",
+        "description": "Retrieves the content (at most {MAX_CHARS} characters) of a specified file within the working directory",
         "parameters": {
             "type": "object",
+            "required": [ "file_path" ],
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "File path to the desired file relative to the working directory (default is the working directory itself)",
-                },
-            },
-            "required": {
-                "file_path": {
-                    "type": "string",
-                    "description": "File path to the desired file relative to the working directory (default is the working directory itself)",
+                    "description": "Path to the file to read, relative to the working directory",
                 },
             },
         },

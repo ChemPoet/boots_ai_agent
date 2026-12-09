@@ -53,27 +53,19 @@ schema_run_python_file = {
     "type": "function",
     "function": {
         "name": "run_python_file",
-        "description": "Execute the specified Python file with the given optional arguments",
+        "description": "Executes a specified Python file within the working directory and returns its output",
         "parameters": {
             "type": "object",
+            "required": [ "file_path" ],
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "File path to the desired file relative to the working directory (default is the working directory itself)",
+                    "description": "Path to the Python file to run, relative to the working directory",
                 },
                 "args": {
                     "type": "array",
-                    "description": "A list of optional arguments that should be passed to the Python file before executing",
-                        "items": {
-                            "type": "string",
-                            "description": "The optional arguments that need to be passed to the Python function"
-                    }
-                },
-            },
-            "required": {
-                "file_path": {
-                        "type": "string",
-                        "description": "File path to the desired file relative to the working directory (default is the working directory itself)",
+                    "description": "Optional list of arguments to pass to the Python script",
+                    "items": {"type": "string"},
                 },
             },
         },

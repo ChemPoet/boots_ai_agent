@@ -6,6 +6,7 @@ import os
 from call_function import available_functions
 from dotenv import load_dotenv
 from openai import OpenAI
+
 from prompts import system_prompt
 
 
@@ -43,7 +44,7 @@ def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: 
     response = client.chat.completions.create(
         model="openrouter/free",
         messages=messages,
-        temperature=0,
+        #temperature=0,
         tools=available_functions,
     )
     

@@ -53,8 +53,12 @@ def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: 
     # response  -> `ChatCompletion` object -- the result of the .create() method call
     #           ->  Turned into a JSON object by Python 
         
-    if response.usage == None:
+    # if response.usage == None:
+    if not response.usage:
         raise RuntimeError ("API request may have failed. Please try again.")
+    # Checks for truthiness. It triggers if response.usage is None, but also 
+    # if it evaluates to any other falsy value (such as an empty object, 
+    # empty mapping, 0, or False).
     
     if verbose is True:
         print(f"Prompt tokens: {response.usage.prompt_tokens}")

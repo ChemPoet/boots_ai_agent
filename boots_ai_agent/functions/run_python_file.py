@@ -48,3 +48,34 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
         return f"Error validating path: {e}"
     
     
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Execute the specified Python file with the given optional arguments",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to the desired file relative to the working directory (default is the working directory itself)",
+                },
+                "args": {
+                    "type": "array",
+                    "description": "A list of optional arguments that should be passed to the Python file before executing",
+                        "items": {
+                            "type": "string",
+                            "description": "The optional arguments that need to be passed to the Python function"
+                    }
+                },
+            },
+            "required": {
+                "file_path": {
+                        "type": "string",
+                        "description": "File path to the desired file relative to the working directory (default is the working directory itself)",
+                },
+            },
+        },
+    },
+}

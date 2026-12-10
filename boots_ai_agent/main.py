@@ -1,6 +1,6 @@
 
 import argparse
-import json
+#import json
 import os
 
 from call_function import available_functions, call_function
@@ -68,8 +68,8 @@ def generate_content(client: OpenAI, messages: list, verbose: bool) -> None:
         #print(f"Calling function: {tool_call.function.name}({function_args})")
         result_message = call_function(tool_call, verbose)
         if not result_message['content']:
-            raise Exception ("Tool call of function did not execute.")
-        if verbose is True:
+            raise RuntimeError(f"Empty function response for {tool_call.function.name}")
+        if verbose:
             print(f"-> {result_message['content']}")
         return result_message
 

@@ -3,10 +3,9 @@ import argparse
 import json
 import os
 
-from call_function import available_functions
+from call_function import available_functions, call_function
 from dotenv import load_dotenv
 from openai import OpenAI
-
 from prompts import system_prompt
 
 
@@ -35,12 +34,12 @@ def main():
     if args.verbose:
         print(f"User prompt: {args.user_prompt}\n") 
 
-    generate_content(client, messages, args.user_prompt, args.verbose)
+    generate_content(client, messages, args.verbose)
 
     
     # Generate the prompt that will be sent to the model
     # Tools defined and output settings saved for subsequent `response`-related requests
-def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: bool) -> None:
+def generate_content(client: OpenAI, messages: list, verbose: bool) -> None:
     response = client.chat.completions.create(
         model="openrouter/free",
         messages=messages,
@@ -65,8 +64,15 @@ def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: 
     for tool_call in message.tool_calls:
         if tool_call.type != "function":
             continue
-        function_args = json.loads(tool_call.function.arguments or "{}")
-        print(f"Calling function: {tool_call.function.name}({function_args})")
+        #function_args = json.loads(tool_call.function.arguments or "{}")
+        #print(f"Calling function: {tool_call.function.name}({function_args})")
+        result_message = call_function(tool_call, verbose)
+        if not result_message['content']:
+            raise Exception ("Tool call of function did not execute.")
+        if verbose is True:
+            print(f"-> {result_message['content']}")
+        return result_message
+
     
     
 if __name__ == "__main__":

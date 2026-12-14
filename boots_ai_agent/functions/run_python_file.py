@@ -31,14 +31,14 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
             output: list[str] = []
             if process_result.returncode != 0:
                 output.append(f"Process exited with code {process_result.returncode}\n")
-            if process_result.stdout and process_result.stderr == None:
-                output.append(f"No output produced\n")
+            if not process_result.stdout and not process_result.stderr:
+                output.append("No output produced\n")
             if process_result.stdout:
                 output.append(f"STDOUT:\n{process_result.stdout}")
             if process_result.stderr:
                 output.append(f"STDERR:\n{process_result.stderr}")
             return "\n".join(output)
-                
+
                 
         except Exception as e:
             return f"Error: executing Python file: {e}"

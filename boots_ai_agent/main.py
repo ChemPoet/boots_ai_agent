@@ -1,9 +1,9 @@
+#import json
 
 import argparse
-import json
 import os
 
-from call_function import available_functions
+from call_function import available_functions, call_function
 from dotenv import load_dotenv
 from openai import OpenAI
 from prompts import system_prompt
@@ -30,12 +30,23 @@ def main():
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": args.user_prompt},
     ]
-            
-    generate_content(client, messages, args.user_prompt, args.verbose)
+    
+    if args.verbose:
+        print(f"User prompt: {args.user_prompt}\n") 
+
+    for _ in range(20):
+        if _ >= 20:
+            raise SystemExit(1) ("Exceeded the maximum number of iterations")
+        generate_content(client, messages, args.verbose)
+        if messages.__contains__("job's_done"):
+            return
+        
+
     
     # Generate the prompt that will be sent to the model
-    # Tools and settings defined to save outputs for subsequent requests
-def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: bool) -> None:
+    # Tools defined and output settings saved for subsequent `response`-related requests
+def generate_content(client: OpenAI, messages: list, verbose: bool) -> None:
+
     response = client.chat.completions.create(
         model="openrouter/free",
         messages=messages,
@@ -43,24 +54,40 @@ def generate_content(client: OpenAI, messages: list, user_prompt: str, verbose: 
         tools=available_functions,
     )
     
+    # No response when API request was submitted
     if response.usage == None:
         raise RuntimeError ("API request may have failed. Please try again.")
     
+    # `verbose` should display the number of tokens used for the prompt and the response
     if verbose is True:
-        print("User prompt: ", {user_prompt})
         print(f"Prompt tokens: {response.usage.prompt_tokens}")
         print(f"Response tokens: {response.usage.completion_tokens}")
-        print(f"Response:\n{response.choices[0].message.content}")
         
-    else:
-        print(f"Response:\n{response.choices[0].message.content}")
-    
-    # Request output on tools used
+    # Catch the response from the model into a variable
     message = response.choices[0].message
-    if message.tool_calls:
-        for tool_call in message.tool_calls:
-            function_args = json.loads(tool_call.function.arguments or "{}")
-            print(f"Calling function: {tool_call.function.name}({function_args})")
+    # Add the response to `messages` to form a conversation history
+    messages.append(message)
+        
+    # Tool use request
+    if not message.tool_calls:
+        print("Response:")
+        print(message.content)
+        return messages.append("job's_done")
+        
+    # Request output on tools used    
+    for tool_call in message.tool_calls:
+        if tool_call.type != "function":
+            continue
+        #function_args = json.loads(tool_call.function.arguments or "{}")
+        #print(f"Calling function: {tool_call.function.name}({function_args})")
+        result_message = call_function(tool_call, verbose)
+        if not result_message.get("content"):
+            raise RuntimeError(f"Empty function response for {tool_call.function.name}")
+        if verbose:
+            print(f"-> {result_message['content']}")
+        messages.append(result_message)
+        
+    
     
 if __name__ == "__main__":
     main()

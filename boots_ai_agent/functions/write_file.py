@@ -24,3 +24,26 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
         
     except Exception as e:
         return f"Error: validating path {file_path}: {e}"
+
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Writes text content to a specified file within the working directory (overwriting if the file exists)",
+        "parameters": {
+            "type": "object",
+            "required": [ "file_path", "content" ],
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file to write, relative to the working directory (default is the working directory itself)",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Text content to write to the file",
+                },
+            },
+        },
+    },
+}

@@ -27,3 +27,22 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         
     except Exception as e:
         return f"Error validating path {e}"
+
+
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Retrieves the content (at most {MAX_CHARS} characters) of a specified file within the working directory",
+        "parameters": {
+            "type": "object",
+            "required": [ "file_path" ],
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file to read, relative to the working directory",
+                },
+            },
+        },
+    },
+}
